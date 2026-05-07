@@ -32,12 +32,13 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 sequelize.sync({ alter: true }) // Sync database schema
-  .then(() => {
-    console.log('Database connected & synced');
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Database connection failed:', err);
+  .then(() => console.log('Database connected & synced'))
+  .catch((err) => console.error('Database connection failed:', err));
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
+}
+
+module.exports = app;
